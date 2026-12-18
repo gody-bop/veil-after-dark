@@ -49,11 +49,13 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(200)
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-cache")
         self.end_headers()
         self.wfile.write(body)
 
     # -- routes ----------------------------------------------------------
     def do_GET(self):
+        self.path = self.path.split("?", 1)[0]  # allow ?v= cache-busting
         if self.path in ("/", "/index.html"):
             return self._file("index.html", "text/html; charset=utf-8")
         if self.path == "/styles.css":
