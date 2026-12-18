@@ -11,10 +11,17 @@ function renderChars(f="all"){
   document.querySelectorAll(".char").forEach(el=>el.onclick=()=>openChat(el.dataset.id));
 }
 $("enter").onclick=async()=>{
-  const{data}=await api("/api/session",{age_confirmed:true});
+  const btn=$("enter");btn.disabled=true;btn.textContent="Entering…";
+  try{
+  const{status,data}=await api("/api/session",{age_confirmed:true});
+  if(status!==200||!data.session_id)throw new Error(data.detail||"Session failed");
   sessionId=data.session_id;setCoins(data.coins);
-  $("age-gate").hidden=true;$("app").hidden=false;
   allChars=(await(await fetch("/api/characters")).json()).characters;renderChars();
+  $("age-gate").hidden=true;$("app").hidden=false;
+  }catch(e){btn.disabled=false;btn.textContent="I am 18+ — Enter";
+    let n=$("enter-error");if(!n){n=document.createElement("p");
+      n.id="enter-error";n.className="small";btn.after(n);}
+    n.textContent="Could not enter: "+e.message+" — check connection / disable Shields for this site, then tap again.";return;}
   document.querySelectorAll(".chip[data-f]").forEach(b=>b.onclick=()=>{
     document.querySelectorAll(".chip[data-f]").forEach(x=>x.classList.remove("on"));
     b.classList.add("on");renderChars(b.dataset.f);});
