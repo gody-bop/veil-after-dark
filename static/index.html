@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VEIL After Dark — 18+ AI Characters</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<!-- Age gate: shown before anything else. Production adds real age
+     verification + geo rules (see PLAN.md). -->
+<section id="age-gate" class="gate">
+  <div class="card">
+    <div class="pill">18+ ONLY</div>
+    <h1>VEIL <span>After Dark</span></h1>
+    <p>Fictional adult AI characters. Private, discreet, adults only.</p>
+    <p class="small">By entering you confirm you are at least 18 years old
+       (or the age of majority where you live) and agree to the Terms &amp; Privacy Policy.</p>
+    <button id="enter" class="primary">I am 18+ — Enter</button>
+    <a class="leave" href="https://www.google.com">I am under 18 — Leave</a>
+  </div>
+</section>
+
+<main id="app" hidden>
+  <header>
+    <div class="brand">VEIL <span>After Dark</span></div>
+    <div class="coins">🪙 <b id="coins">70</b> coins</div>
+  </header>
+
+  <nav class="filters">
+    <button id="tab-chars" class="chip on">💬 Characters</button>
+    <button id="tab-town" class="chip">🌃 VEIL Town</button>
+  </nav>
+
+  <section id="town" hidden>
+    <h2>VEIL Town</h2>
+    <p class="small">Explore the town after dark. Visit places, meet everyone,
+       make choices (5 coins each) and raise affection. Out of coins?
+       Watch 4 ads for +30. All characters are fictional adults, played by AI.</p>
+    <div id="town-locations" class="grid"></div>
+    <div id="town-scene" class="card" hidden>
+      <button id="town-back" class="ghost">← All places</button>
+      <h3 id="town-title"></h3>
+      <p id="town-hosts" class="small"></p>
+      <p id="town-text"></p>
+      <div id="town-choices"></div>
+      <div id="town-private"></div>
+      <p id="town-result" class="small"></p>
+    </div>
+  </section>
+
+  <!-- Private scene placeholder: tasteful fade to black, then morning.
+       Richer scenes need an approved provider (see providers.py). -->
+  <div id="fade-overlay" hidden>
+    <div id="fade-card">
+      <div class="pill">PRIVATE SCENE</div>
+      <h3 id="fade-title"></h3>
+      <p id="fade-text"></p>
+      <p id="fade-morning" class="small"></p>
+      <p id="fade-note" class="small"></p>
+      <button id="fade-close" class="primary">Back to VEIL Town</button>
+    </div>
+  </div>
+
+  <section id="picker">
+    <h2>Choose your character</h2>
+    <p class="small">All characters are fictional adults, played by AI. 7 free chats, then watch ads to keep chatting free.</p>
+    <div class="filters"><button data-f="all" class="chip on">All</button><button data-f="woman" class="chip">Women</button><button data-f="man" class="chip">Men</button></div>
+    <div id="characters" class="grid"></div>
+  </section>
+
+  <section id="chat" hidden>
+    <button id="back" class="ghost">← Characters</button>
+    <h2 id="chat-title"></h2>
+    <p class="small">AI character · fictional adult · private chat</p>
+    <div id="messages"></div><div id="starters" class="filters"></div>
+    <form id="send-form">
+      <input id="message" autocomplete="off" maxlength="2000"
+             placeholder="Say something… (10 coins per chat)">
+      <button class="primary" type="submit">Send</button>
+    </form>
+  </section>
+
+  <div id="paywall" class="card" hidden>
+    <h3>Out of coins</h3>
+    <p>Watch <b>4 short ads</b> to earn <b>+30 coins</b> and keep chatting free.</p>
+  <div id="ad-dots" aria-label="ad progress">○ ○ ○ ○</div>
+  <div class="bar"><div id="ad-bar"></div></div>
+    <button id="watch-ad" class="primary">Watch ad (0/4)</button>
+    <p class="small" id="ad-note">Simulated ad in this local MVP. Real launch uses an adult-friendly ad network with server-verified rewards.</p>
+  </div>
+  <footer>VEIL After Dark · 18+ · Fictional AI characters only ·
+    <a href="#">Terms</a> · <a href="#">Privacy</a> · <a href="#">Report</a></footer>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
