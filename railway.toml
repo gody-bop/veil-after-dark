@@ -1,0 +1,5 @@
+[deploy]
+startCommand = "python3 -c \"import os; os.environ.setdefault('VEIL_PORT', os.environ.get('PORT','8787')); import app; from http.server import ThreadingHTTPServer; print('Veil listening on', app.PORT, flush=True); ThreadingHTTPServer(('0.0.0.0', app.PORT), app.Handler).serve_forever()\""
+healthcheckPath = "/api/health"
+healthcheckTimeout = 100
+restartPolicyType = "ON_FAILURE"
